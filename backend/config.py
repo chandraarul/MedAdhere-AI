@@ -1,0 +1,8 @@
+MONGO_URI = "mongodb://localhost:27017"
+DB_NAME = "pongal_db"
+
+# SECRET KEY used for JWT token signing
+SECRET_KEY = "a3f77e730a6578f19bd7b1b2747477fedbeac31b54f710f4fb2254e0f9b3c870"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60
+

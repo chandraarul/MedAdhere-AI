@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard - MedAdhere AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+    <script>
+const token = localStorage.getItem("token");
+const role = localStorage.getItem("role");
+
+if (!token) {
+    window.location.href = "landing.html";
+}
+
+if (window.location.pathname.includes("patient") && role !== "patient") {
+    window.location.href = "landing.html";
+}
+
+if (window.location.pathname.includes("doctor") && role !== "doctor") {
+    window.location.href = "landing.html";
+}
+</script>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="landing.html" class="nav-logo">
+        <div class="nav-logo-icon">💊</div>
+        <span>MedAdhere AI</span>
+      </a>
+      <div class="nav-links">
+        <span style="color: var(--text-secondary); font-size: 0.875rem;">
+Welcome, <strong data-patient-name>Patient</strong>
+        </span>
+        <a href="landing.html" class="btn btn-secondary btn-sm" data-logout-btn>Sign Out</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <div class="container">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div>
+          <p class="welcome-text">Good morning,</p>
+          <h1 class="welcome-name" data-patient-name>John Doe</h1>
+        </div>
+        <div class="flex gap-2">
+          <a href="medication_entry.html" class="btn btn-primary">Enter Medication Details</a>
+          <button class="btn btn-secondary">Upload Prescription PDF</button>
+        </div>
+      </div>
+
+      <!-- Risk Overview -->
+      <div class="grid grid-2 mb-4">
+              <!-- Statistics Container -->
+              <div class="grid grid-4 mb-4" data-stats-container>
+                <!-- Will be populated by JavaScript -->
+              </div>
+        <!-- Risk Score Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Adherence Risk Score</h3>
+            <p class="card-description">Based on your medication history and health data</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <!-- Circular Risk Indicator -->
+            <div class="risk-indicator">
+              <svg width="140" height="140">
+                <circle class="risk-indicator-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="risk-indicator-progress medium" cx="70" cy="70" r="60"
+                  stroke-dasharray="377"
+                  stroke-dashoffset="132">
+                </circle>
+              </svg>
+              <div class="risk-indicator-text">
+                <span class="risk-indicator-value" style="color: var(--risk-medium);">65%</span>
+                <span class="risk-indicator-label">Medium Risk</span>
+              </div>
+            </div>
+            <div>
+              <span class="badge badge-medium">Medium Risk</span>
+              <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+                Your adherence score indicates moderate risk. Review the factors below.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trend Chart -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Adherence Trend</h3>
+            <p class="card-description">Last 6 months overview</p>
+          </div>
+          <div class="chart-placeholder">
+  <canvas id="adherenceTrendChart" height="120"></canvas>
+</div>
+
+        </div>
+      </div>
+
+      <!-- Medication List -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3 class="card-title">Current Medications</h3>
+          <p class="card-description">Your active medication prescriptions</p>
+              <!-- Prediction History Container -->
+              <div class="card mb-4">
+                <div class="card-header">
+                  <h3 class="card-title">Prediction History</h3>
+                  <p class="card-description">Your past predictions and adherence assessments</p>
+                </div>
+                <div class="table-container" data-history-container>
+                  <p style="padding: 1rem; color: var(--text-secondary);">Loading prediction history...</p>
+                </div>
+              </div>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Medication</th>
+                <th>Dosage</th>
+                <th>Frequency</th>
+                <th>Status</th>
+                <th>Adherence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metformin</strong></td>
+                <td>500mg</td>
+                <td>2x daily</td>
+                <td><span class="badge badge-low">Active</span></td>
+                <td>92%</td>
+              </tr>
+              <tr>
+                <td><strong>Lisinopril</strong></td>
+                <td>10mg</td>
+                <td>1x daily</td>
+                <td><span class="badge badge-low">Active</span></td>
+                <td>88%</td>
+              </tr>
+              <tr>
+                <td><strong>Atorvastatin</strong></td>
+                <td>20mg</td>
+                <td>1x daily</td>
+                <td><span class="badge badge-medium">Needs Attention</span></td>
+                <td>65%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Explanation Section -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Why This Risk Score?</h3>
+          <p class="card-description">Key factors contributing to your adherence risk</p>
+        </div>
+        
+        <div class="explanation-bar">
+          <div class="explanation-bar-header">
+            <span class="explanation-bar-label">Side Effects Reported</span>
+            <span class="explanation-bar-value">High Impact (78%)</span>
+          </div>
+          <div class="explanation-bar-track">
+            <div class="explanation-bar-fill primary" style="width: 78%;"></div>
+          </div>
+        </div>
+        
+        <div class="explanation-bar">
+          <div class="explanation-bar-header">
+            <span class="explanation-bar-label">Medication Cost</span>
+            <span class="explanation-bar-value">Medium Impact (52%)</span>
+          </div>
+          <div class="explanation-bar-track">
+            <div class="explanation-bar-fill secondary" style="width: 52%;"></div>
+          </div>
+        </div>
+        
+        <div class="explanation-bar">
+          <div class="explanation-bar-header">
+            <span class="explanation-bar-label">Age Factor</span>
+            <span class="explanation-bar-value">Low Impact (35%)</span>
+          </div>
+          <div class="explanation-bar-track">
+            <div class="explanation-bar-fill accent" style="width: 35%;"></div>
+          </div>
+        </div>
+        
+        <div class="explanation-bar">
+          <div class="explanation-bar-header">
+            <span class="explanation-bar-label">Dosage Frequency</span>
+            <span class="explanation-bar-value">Medium Impact (45%)</span>
+          </div>
+          <div class="explanation-bar-track">
+            <div class="explanation-bar-fill warning" style="width: 45%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="patient_dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Sign Up - MedAdhere AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-card card">
+      <div class="auth-header">
+        <div class="auth-logo">🩺</div>
+        <h1>Doctor Sign Up</h1>
+        <p class="card-description">Register to monitor patient adherence</p>
+      </div>
+      
+      <form id="signupForm">
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name</label>
+          <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="specialization">Specialization</label>
+          <input type="text" id="specialization" class="form-input" placeholder="e.g., Cardiologist, Endocrinologist" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm your password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+          Create Account
+        </button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a href="doctor_login.html">Sign in here</a></p>
+        <p class="mt-2"><a href="landing.html">← Back to Home</a></p>
+      </div>
+    </div>
+  </div>
+  <script src="doctor_signup.js"></script>
+
+  
+</body>
+</html>

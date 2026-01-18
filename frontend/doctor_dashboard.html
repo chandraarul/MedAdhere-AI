@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard - MedAdhere AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+    <script>
+const token = localStorage.getItem("token");
+const role = localStorage.getItem("role");
+
+if (!token) {
+    window.location.href = "landing.html";
+}
+
+if (window.location.pathname.includes("patient") && role !== "patient") {
+    window.location.href = "landing.html";
+}
+
+if (window.location.pathname.includes("doctor") && role !== "doctor") {
+    window.location.href = "landing.html";
+}
+</script>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="landing.html" class="nav-logo">
+        <div class="nav-logo-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">🩺</div>
+        <span>MedAdhere AI</span>
+      </a>
+      <div class="nav-links">
+        <span style="color: var(--text-secondary); font-size: 0.875rem;">
+          Welcome, <strong>Dr. Sarah Smith</strong>
+        </span>
+        <a href="landing.html" class="btn btn-secondary btn-sm" data-logout-btn>Sign Out</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <div class="container">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div>
+          <p class="welcome-text">Doctor Portal</p>
+          <h1 class="welcome-name" data-doctor-name>Patient Management</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <label class="checkbox-label">
+            <input type="checkbox" class="checkbox-input" id="high-risk-filter">
+            Show high-risk patients only
+          </label>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="grid grid-4 mb-4">
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">24</div>
+          <div style="font-size: 0.875rem; color: var(--text-secondary);">Total Patients</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--risk-high);">8</div>
+          <div style="font-size: 0.875rem; color: var(--text-secondary);">High Risk</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--risk-medium);">10</div>
+          <div style="font-size: 0.875rem; color: var(--text-secondary);">Medium Risk</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--risk-low);">6</div>
+          <div style="font-size: 0.875rem; color: var(--text-secondary);">Low Risk</div>
+        </div>
+      </div>
+
+      <!-- Patient List -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Patient List</h3>
+          <p class="card-description">Monitor patient adherence risk levels</p>
+        </div>
+
+        <div class="patient-list">
+          <!-- Patient 1 - High Risk -->
+          <div class="patient-item">
+            <div class="patient-info">
+              <div class="patient-avatar">JD</div>
+              <div>
+                <div class="patient-name">John Doe</div>
+                <div class="patient-meta">Age: 58 • Diabetes, Hypertension</div>
+              </div>
+            </div>
+            <div class="patient-stats">
+              <div class="stat-item">
+                <div class="stat-value" style="color: var(--risk-high);">85%</div>
+                <div class="stat-label">Risk Score</div>
+              </div>
+              <span class="badge badge-high">High Risk</span>
+              <a href="patient-explanation.html" class="btn btn-primary btn-sm">View Explanation</a>
+            </div>
+          </div>
+
+          <!-- Patient 2 - Medium Risk -->
+          <div class="patient-item">
+            <div class="patient-info">
+              <div class="patient-avatar">MJ</div>
+              <div>
+                <div class="patient-name">Mary Johnson</div>
+                <div class="patient-meta">Age: 45 • Heart Disease</div>
+              </div>
+            </div>
+            <div class="patient-stats">
+              <div class="stat-item">
+                <div class="stat-value" style="color: var(--risk-medium);">62%</div>
+                <div class="stat-label">Risk Score</div>
+              </div>
+              <span class="badge badge-medium">Medium Risk</span>
+              <a href="patient-explanation.html" class="btn btn-primary btn-sm">View Explanation</a>
+            </div>
+          </div>
+
+          <!-- Patient 3 - Low Risk -->
+          <div class="patient-item">
+            <div class="patient-info">
+              <div class="patient-avatar">RW</div>
+              <div>
+                <div class="patient-name">Robert Williams</div>
+                <div class="patient-meta">Age: 34 • Asthma</div>
+              </div>
+            </div>
+            <div class="patient-stats">
+              <div class="stat-item">
+                <div class="stat-value" style="color: var(--risk-low);">28%</div>
+                <div class="stat-label">Risk Score</div>
+              </div>
+              <span class="badge badge-low">Low Risk</span>
+              <a href="patient-explanation.html" class="btn btn-primary btn-sm">View Explanation</a>
+            </div>
+          </div>
+
+          <!-- Patient 4 - High Risk -->
+          <div class="patient-item">
+            <div class="patient-info">
+              <div class="patient-avatar">EB</div>
+              <div>
+                <div class="patient-name">Emily Brown</div>
+                <div class="patient-meta">Age: 67 • Diabetes, Arthritis</div>
+              </div>
+            </div>
+            <div class="patient-stats">
+              <div class="stat-item">
+                <div class="stat-value" style="color: var(--risk-high);">78%</div>
+                <div class="stat-label">Risk Score</div>
+              </div>
+              <span class="badge badge-high">High Risk</span>
+              <a href="patient-explanation.html" class="btn btn-primary btn-sm">View Explanation</a>
+            </div>
+          </div>
+
+          <!-- Patient 5 - Medium Risk -->
+          <div class="patient-item">
+            <div class="patient-info">
+              <div class="patient-avatar">DM</div>
+              <div>
+                <div class="patient-name">David Miller</div>
+                <div class="patient-meta">Age: 52 • Hypertension</div>
+              </div>
+            </div>
+            <div class="patient-stats">
+              <div class="stat-item">
+                <div class="stat-value" style="color: var(--risk-medium);">55%</div>
+                <div class="stat-label">Risk Score</div>
+              </div>
+              <span class="badge badge-medium">Medium Risk</span>
+              <a href="patient-explanation.html" class="btn btn-primary btn-sm">View Explanation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3 class="card-title">Patients</h3>
+          <p class="card-description">List of patients and their adherence summaries</p>
+        </div>
+        <div class="table-container" data-patients-container>
+          <p style="padding: 1rem; color: var(--text-secondary);">Loading patients...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="doctor_dashboard.js"></script>
+</body>
+</html>

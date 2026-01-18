@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Explanation - MedAdhere AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page">
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="landing.html" class="nav-logo">
+        <div class="nav-logo-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">🩺</div>
+        <span>MedAdhere AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="patient_dashboard.html" class="btn btn-secondary btn-sm" data-back-btn>
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <div class="container" data-explanation-container>
+
+      <!-- Patient Summary -->
+      <div class="grid grid-2 mb-4">
+
+        <!-- Patient Info -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Patient Summary</h3>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <div class="patient-avatar" id="patientAvatar"
+              style="width: 80px; height: 80px; font-size: 1.5rem;">--</div>
+
+            <div>
+              <h2 id="patientName">Loading...</h2>
+              <p style="color: var(--text-secondary); font-size: 0.875rem;">
+                <strong>Age:</strong> <span id="patientAge">--</span><br>
+                <strong>Gender:</strong> <span id="patientGender">--</span><br>
+                <strong>Conditions:</strong> <span id="patientDisease">--</span><br>
+                <strong>Cost:</strong> <span id="patientCost">--</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Score -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Adherence Risk Score</h3>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <div class="risk-indicator">
+              <svg width="140" height="140">
+                <circle class="risk-indicator-bg" cx="70" cy="70" r="60"></circle>
+                <circle id="riskCircle"
+                  class="risk-indicator-progress high"
+                  cx="70" cy="70" r="60"
+                  stroke-dasharray="377"
+                  stroke-dashoffset="200">
+                </circle>
+              </svg>
+              <div class="risk-indicator-text">
+                <span class="risk-indicator-value" id="riskValue">--%</span>
+                <span class="risk-indicator-label" id="riskLabel">--</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="badge badge-high" id="riskBadge">--</span>
+              <p id="riskText"
+                 style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHAP Explanation -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3 class="card-title">SHAP Explanation Analysis</h3>
+          <p class="card-description">Feature importance for adherence prediction</p>
+        </div>
+        <div data-shap-container></div>
+      </div>
+
+      <!-- Factors -->
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Top Contributing Factors</h3>
+            <p class="card-description">Factors influencing risk</p>
+          </div>
+          <div data-features-container></div>
+        </div>
+
+        <!-- Recommendations (UNCHANGED STATIC UI) -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recommended Actions</h3>
+            <p class="card-description">Suggested interventions</p>
+          </div>
+          <div class="recommendation-list">
+            <div class="recommendation-item">
+              <div class="recommendation-icon">💊</div>
+              <div>
+                <strong>Reduce Dosage Frequency</strong>
+                <p class="recommendation-text">
+                  Consider extended-release formulations.
+                </p>
+              </div>
+            </div>
+            <div class="recommendation-item">
+              <div class="recommendation-icon" style="background: var(--secondary);">💰</div>
+              <div>
+                <strong>Suggest Cheaper Alternatives</strong>
+                <p class="recommendation-text">
+                  Generic alternatives may reduce cost.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "patient_login.html";
+    return;
+  }
+
+  const stored = localStorage.getItem("selectedPrediction");
+  if (!stored) {
+    window.location.href = "patient_dashboard.html";
+    return;
+  }
+
+  const prediction = JSON.parse(stored);
+
+  // Patient info
+  document.getElementById("patientName").innerText = "Patient";
+  document.getElementById("patientAge").innerText = prediction.features.age;
+  document.getElementById("patientGender").innerText = prediction.features.GENDER;
+  document.getElementById("patientDisease").innerText = prediction.features.DISEASE;
+  document.getElementById("patientCost").innerText = prediction.features.TOTALCOST;
+  document.getElementById("patientAvatar").innerText = "PT";
+
+  // Risk
+  const percent = Math.round(prediction.probability * 100);
+  document.getElementById("riskValue").innerText = percent + "%";
+
+  const highRisk = prediction.prediction === 0;
+  document.getElementById("riskLabel").innerText = highRisk ? "High Risk" : "Low Risk";
+  document.getElementById("riskBadge").innerText = highRisk ? "High Risk" : "Low Risk";
+  document.getElementById("riskText").innerText =
+    highRisk
+      ? "High probability of non-adherence. Immediate action recommended."
+      : "Patient likely adherent to medication.";
+
+  document.getElementById("riskCircle").style.strokeDashoffset =
+    377 - (percent / 100) * 377;
+
+  // SHAP
+  const shapBox = document.querySelector("[data-shap-container]");
+  shapBox.innerHTML = prediction.explanation
+    .map(f => `
+      <div class="explanation-bar">
+        <div class="explanation-bar-header">
+          <span>${f.feature}</span>
+          <span>${(Math.abs(f.impact)*100).toFixed(1)}%</span>
+        </div>
+        <div class="explanation-bar-track">
+          <div class="explanation-bar-fill"
+               style="width:${Math.abs(f.impact)*100}%"></div>
+        </div>
+      </div>
+    `).join("");
+
+});
+</script>
+</body>
+</html>

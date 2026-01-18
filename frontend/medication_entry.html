@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Medication Details - MedAdhere AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="landing.html" class="nav-logo">
+        <div class="nav-logo-icon">💊</div>
+        <span>MedAdhere AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="patient_dashboard.html" class="btn btn-secondary btn-sm">← Back to Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <div class="container" style="max-width: 700px;">
+      <div class="card">
+        <div class="card-header" style="text-align: center; margin-bottom: 2rem;">
+          <h1 class="card-title" style="font-size: 1.5rem;">Enter Medication Details</h1>
+          <p class="card-description">Provide your information for accurate adherence prediction</p>
+        </div>
+
+        <!-- Tabs -->
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid #e5e7eb;">
+          <button type="button" class="tab-button active" data-tab="form-tab" style="padding: 0.75rem 1.5rem; border: none; background: none; cursor: pointer; font-weight: 500; border-bottom: 2px solid #3b82f6;">
+            📝 Form Input
+          </button>
+          <button type="button" class="tab-button" data-tab="csv-tab" style="padding: 0.75rem 1.5rem; border: none; background: none; cursor: pointer; font-weight: 500; color: #999;">
+            📊 CSV Upload
+          </button>
+          <button type="button" class="tab-button" data-tab="pdf-tab" style="padding: 0.75rem 1.5rem; border: none; background: none; cursor: pointer; font-weight: 500; color: #999;">
+            📄 PDF Upload
+          </button>
+        </div>
+
+        <!-- Form Tab -->
+        <div id="form-tab" class="tab-content" style="display: block;">
+        <form id="medicationForm">
+          <!-- Personal Info -->
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="age">Age</label>
+              <input type="number" id="age" class="form-input" placeholder="Enter your age" min="1" max="120" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <div class="radio-group" style="margin-top: 0.5rem;">
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="Male" class="radio-input" required>
+                  Male
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="Female" class="radio-input">
+                  Female
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="Other" class="radio-input">
+                  Other
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disease Type -->
+          <div class="form-group">
+            <label class="form-label" for="disease">Disease Type</label>
+            <select id="disease" class="form-select" required>
+              <option value="">Select disease type</option>
+              <option value="Diabetes">Diabetes</option>
+              <option value="Hypertension">Hypertension</option>
+              <option value="Heart Disease">Heart Disease</option>
+              <option value="Asthma">Asthma</option>
+              <option value="Arthritis">Arthritis</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Medication Info -->
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="medication">Medication Name</label>
+              <input type="text" id="medication" class="form-input" placeholder="Enter medication name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="frequency">Dose Frequency</label>
+              <select id="frequency" class="form-select" required>
+                <option value="">Select frequency</option>
+                <option value="1">1x per day</option>
+                <option value="2">2x per day</option>
+                <option value="3">3x per day</option>
+                <option value="4">4+ per day</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Side Effects -->
+          <div class="form-group">
+            <label class="form-label">Have you experienced side effects?</label>
+            <div class="radio-group" style="margin-top: 0.5rem;">
+              <label class="radio-label">
+                <input type="radio" name="side-effects" value="yes" class="radio-input" required>
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="side-effects" value="no" class="radio-input">
+                No
+              </label>
+            </div>
+          </div>
+
+          <!-- Cost Range -->
+          <div class="form-group">
+            <label class="form-label" for="cost">Monthly Medication Cost Range</label>
+            <select id="cost" class="form-select" required>
+              <option value="">Select cost range</option>
+              <option value="25">$0 - $50</option>
+              <option value="75">$50 - $100</option>
+              <option value="150">$100 - $200</option>
+              <option value="350">$200 - $500</option>
+              <option value="500">$500+</option>
+            </select>
+          </div>
+
+          <!-- Observed Days -->
+          <div class="form-group">
+            <label class="form-label" for="observed_days">Days of Medication Adherence</label>
+            <input type="number" id="observed_days" class="form-input" placeholder="Number of days on medication" min="1" required>
+          </div>
+
+          <!-- Submit -->
+          <div style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Submit for Risk Analysis
+            </button>
+          </div>
+        </form>
+        </div>
+
+        <!-- CSV Tab -->
+        <div id="csv-tab" class="tab-content" style="display: none;">
+          <form id="csvForm">
+            <div class="form-group">
+              <label class="form-label">Upload CSV File</label>
+              <p class="card-description" style="margin-bottom: 1rem;">Expected columns: age, GENDER, DISEASE, TOTALCOST, observed_days</p>
+              <input type="file" id="csvFile" class="form-input" accept=".csv" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Upload & Predict
+            </button>
+          </form>
+          <div id="csvResults" style="display: none; margin-top: 2rem;"></div>
+        </div>
+
+        <!-- PDF Tab -->
+        <div id="pdf-tab" class="tab-content" style="display: none;">
+          <form id="pdfForm">
+            <div class="form-group">
+              <label class="form-label">Upload PDF File</label>
+              <p class="card-description" style="margin-bottom: 1rem;">Our AI will extract medication details from your document</p>
+              <input type="file" id="pdfFile" class="form-input" accept=".pdf" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Upload & Extract
+            </button>
+          </form>
+          <div id="pdfResults" style="display: none; margin-top: 2rem;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="medication_entry.js"></script>
+</body>
+</html>
